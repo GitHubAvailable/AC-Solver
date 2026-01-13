@@ -402,7 +402,7 @@ def ppo_training_loop(
                 "curr_states": curr_states,
                 "states_processed": states_processed,
                 "ACMoves_hist": ACMoves_hist,
-                "supermoves": envs.envs[0].supermoves,  # dict of supermoves or None
+                "supermoves": None, # envs.envs[0].supermoves,  # dict of supermoves or None
             }
             print(f"saving checkpoint to {out_dir}")
             torch.save(checkpoint, join(out_dir, "ckpt.pt"))
