@@ -382,6 +382,7 @@ def ppo_training_loop(
             )
 
         if update > 0 and update % 100 == 0:  # save a checkpoint every 100 updates
+            supermoves = getattr(envs.envs[0], "supermoves", None)
             checkpoint = {
                 "critic": agent.critic.state_dict(),
                 "actor": agent.actor.state_dict(),
@@ -402,7 +403,7 @@ def ppo_training_loop(
                 "curr_states": curr_states,
                 "states_processed": states_processed,
                 "ACMoves_hist": ACMoves_hist,
-                "supermoves": None, # envs.envs[0].supermoves,  # dict of supermoves or None
+                "supermoves": supermoves,  # dict of supermoves or None
             }
             print(f"saving checkpoint to {out_dir}")
             torch.save(checkpoint, join(out_dir, "ckpt.pt"))
