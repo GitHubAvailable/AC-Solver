@@ -278,6 +278,22 @@ def parse_args():
         default=0.00001,
         help="epsilon hyperparameter for PyTorch Adam Optimizer",
     )
+    
+    # Add parameters to resume progress.
+    parser.add_argument(
+        "--resume-from",
+        type=str,
+        default=None,
+        help="path to a checkpoint to initialize actor/critic weights"
+    )
+    parser.add_argument(
+        "--resume-optimizer",
+        type=lambda x : bool(strtobool(x)),
+        default=False,
+        nargs="?",
+        const=True,
+        help="if toggled, load optimizer state from --resume-from"
+    )
 
     args = parser.parse_args()
     args.batch_size = int(args.num_envs * args.num_steps)

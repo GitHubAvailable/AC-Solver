@@ -41,6 +41,17 @@ def train_ppo():
 
     agent = Agent(envs, args.nodes_counts).to(device)
     optimizer = Adam(agent.parameters(), lr=args.learning_rate, eps=args.epsilon)
+    
+    # Update parameters based on existing checkpoint.
+    if args.resume_from:
+        checkpoint = torch.load(args.resume_from, map_location=device)
+        if "actor" in checkpoint:
+            agent.actor.load_state_dict(checkpoint["actor"])
+        if "critic" in checkpoint:
+            agent.critic.load_state_dict(checkpoint["critic"])
+        if args.resume_optimizer and "optimizer" in checkpoint:
+            optimizer.load_state_dict(checkpoint["optimizer"])
+        print(f"Loaded checkpoint from {args.resume_from}")
 
     ppo_training_loop(
         envs,
